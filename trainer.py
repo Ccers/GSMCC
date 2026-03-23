@@ -48,7 +48,7 @@ class Trainer(object):
                                weight_decay=self.weight_decay)
         return optimizer
 
-    @logger.catch()
+    @logger.catch()#报错自动保存错误信息
     def train_model(self):
         train_dataset_loader = DataLoader(dataset=self.dataset.behavior_dataset(),
                                           batch_size=self.batch_size,
@@ -62,8 +62,8 @@ class Trainer(object):
         final_test = None
         for epoch in range(self.epochs):
 
-            self.model.train()
-            test_metric_dict, validate_metric_dict = self._train_one_epoch(train_dataset_loader, epoch)
+            self.model.train()# 开启训练模式
+            test_metric_dict, validate_metric_dict = self._train_one_epoch(train_dataset_loader, epoch)#训练完一个epoch立刻测试
 
             result = validate_metric_dict['hit@20']
             # early stop
@@ -71,9 +71,9 @@ class Trainer(object):
                 final_test = test_metric_dict
                 best_result = result
                 best_dict = validate_metric_dict
-                best_model = copy.deepcopy(self.model)
+                best_model = copy.deepcopy(self.model)#将此时模型保留一份下来
                 best_epoch = epoch
-            if epoch - best_epoch > 20:
+            if epoch - best_epoch > 20:#20次自动退出 早停
                 break
         # save the best model
         self.save_model(best_model)
@@ -90,19 +90,19 @@ class Trainer(object):
                 total=len(behavior_dataset_loader),
                 desc=f"\033[1;35m Train {epoch + 1:>5}\033[0m"
             )
-        )
+        )#生成进度条
         total_loss = 0.0
         batch_no = 0
         for batch_index, batch_data in behavior_dataset_iter:
             start = time.time()
-            batch_data = batch_data.to(self.device)
-            self.optimizer.zero_grad()
-            loss = self.model(batch_data)
-            loss.backward()
-            self.optimizer.step()
+            batch_data = batch_data.to(self.device)#放到对应设备上
+            self.optimizer.zero_grad()#清空梯度
+            loss = self.model(batch_data)#前向传播
+            loss.backward()#反向传播
+            self.optimizer.step()#参数更新
             batch_no = batch_index + 1
             total_loss += loss.item()
-        total_loss = total_loss / batch_no
+        total_loss = total_loss / batch_no#平均损失
 
         self.train_writer.add_scalar('total Train loss', total_loss, epoch + 1)
         epoch_time = time.time() - start_time
@@ -152,10 +152,10 @@ class Trainer(object):
                 user_score = scores[index]
                 items = train_items.get(str(user.item()), None)
                 if items is not None:
-                    user_score[items] = -np.inf
+                    user_score[items] = -np.inf#把训练集里买过的东西直接调到最后
                 _, topk_idx = torch.topk(user_score, max(self.topk), dim=-1)
                 gt_items = gt_interacts[str(user.item())]
-                mask = np.isin(topk_idx.to('cpu'), gt_items)
+                mask = np.isin(topk_idx.to('cpu'), gt_items)#比对
                 topk_list.append(mask)
 
         topk_list = np.array(topk_list)
@@ -166,18 +166,23 @@ class Trainer(object):
 
     def calculate_result(self, topk_list, gt_len):
         result_list = []
-        for metric in self.metrics:
-            metric_fuc = metrics_dict[metric.lower()]
+        for metric in self.metrics:#计算公式
+            metric_fuc = metrics_dict[metric.lower()]# 拿着 'ndcg' 字符串，直接换回 ndcg_ 函数对象
             result = metric_fuc(topk_list, gt_len)
             result_list.append(result)
-        result_list = np.stack(result_list, axis=0).mean(axis=1)
+        result_list = np.stack(result_list, axis=0).mean(axis=1)#压3维为2维，不看user了
         metric_dict = {}
         for topk in self.topk:
-            for metric, value in zip(self.metrics, result_list):
+            for metric, value in zip(self.metrics, result_list):#将指标量与数据比对取平均
                 key = '{}@{}'.format(metric, topk)
                 metric_dict[key] = np.round(value[topk - 1], 4)
 
         return metric_dict
 
     def save_model(self, model):
+        # --- 新增这一行 ---
+        # 如果目录不存在，自动创建。exist_ok=True 表示如果已存在就不报错
+        if not os.path.exists(self.model_path):
+            os.makedirs(self.model_path, exist_ok=True)
+        # -----------------
         torch.save(model.state_dict(), os.path.join(self.model_path, self.model_name + self.TIME + '.pth'))

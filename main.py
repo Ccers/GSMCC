@@ -1,3 +1,5 @@
+import os
+os.environ["CUDA_VISIBLE_DEVICES"] = "0,1,2,4,6" # 避开 3 和 5
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
 # @File  : main.py
@@ -21,12 +23,21 @@ from model_cascade import CRGCN
 from trainer import Trainer
 
 SEED = 2021
-random.seed(SEED)
-np.random.seed(SEED)
-torch.manual_seed(SEED)
-torch.cuda.manual_seed(SEED)
-torch.cuda.manual_seed_all(SEED)
-
+#layers=3 # GCN层数 新增 2026/02/06
+random.seed(SEED)#比如 random.shuffle(list) 打乱列表顺序。
+np.random.seed(SEED)#通常用于数据预处理，比如划分训练集/测试集。
+torch.manual_seed(SEED)#比如模型权重参数的初始化（一开始权重是随机生成的）。
+torch.cuda.manual_seed(SEED)#保证在单张显卡上进行的随机运算（如 Dropout 层）是固定的
+torch.cuda.manual_seed_all(SEED)#如果你有多张显卡，这行命令确保所有显卡上的随机性都被锁死
+def str2bool(v):
+    if isinstance(v, bool):
+        return v
+    if v.lower() in ('true', '1', 'yes'):
+        return True
+    elif v.lower() in ('false', '0', 'no'):
+        return False
+    else:
+        raise argparse.ArgumentTypeError('Boolean value expected.')
 
 if __name__ == '__main__':
 
@@ -34,7 +45,7 @@ if __name__ == '__main__':
 
     parser.add_argument('--embedding_size', type=int, default=64, help='')
     parser.add_argument('--reg_weight', type=float, default=1e-3, help='')
-    parser.add_argument('--layers', type=int, default=1)
+    parser.add_argument('--cascade_layers', type=int, default=3, help='级联GCN的层数（每个行为）')
     parser.add_argument('--node_dropout', type=float, default=0.75)
     parser.add_argument('--message_dropout', type=float, default=0.25)
 
@@ -54,12 +65,25 @@ if __name__ == '__main__':
     parser.add_argument('--check_point', type=str, default='', help='')
     parser.add_argument('--model_name', type=str, default='', help='')
     parser.add_argument('--device', type=str, default='cpu', help='')
+    #设置参数
+    #控制并联部分的网络 新增 2026/02/06
+    parser.add_argument('--use_parallel_gcn', action='store_true', help='启用并联GCN')
+    parser.add_argument('--use_gate', action='store_true', help='启用门控机制')
+    #parser.add_argument('--use_parallel_gcn',type=bool,default=False,help='是否启用并联GCN')
+    #parser.add_argument('--use_gate',type=bool,default=False,help='是否启用门控机制')
+    parser.add_argument('--parallel_layers', type=int, default=3, help='并联GCN的层数（每个行为）')
+    #loss函数参数部分
+    parser.add_argument('--alpha', type=float, default=0.2)
+    parser.add_argument('--beta', type=float, default=0.005)
 
-    args = parser.parse_args()
+
+
+    args = parser.parse_args()#获取参数
     if args.data_name == 'tmall':
         args.data_path = './data/Tmall'
         args.behaviors = ['click', 'collect', 'cart', 'buy']
-        args.layers = [1, 1, 1, 1]
+        args.layers =  [args.cascade_layers] * len(args.behaviors)
+        args.parallel_layers = [args.parallel_layers] * len(args.behaviors)
         args.model_name = 'Tmall'
     elif args.data_name == 'tmall_cold':
         args.data_path = 'data/Tmall_cold_all'
@@ -68,27 +92,42 @@ if __name__ == '__main__':
     elif args.data_name == 'beibei':
         args.data_path = './data/beibei'
         args.behaviors = ['view', 'cart', 'buy']
-        args.layers = [1, 1, 1]
+        args.layers =  [args.cascade_layers] * len(args.behaviors)
+        args.parallel_layers = [args.parallel_layers] * len(args.behaviors)
         args.model_name = 'beibei'
     elif args.data_name == 'beibei_cold':
         args.data_path = './data/beibei_cold_all'
         args.behaviors = ['view', 'cart', 'buy']
-        args.layers = [1, 1, 1]
+        args.layers =  [args.cascade_layers] * len(args.behaviors)
+        args.parallel_layers = [args.parallel_layers] * len(args.behaviors)
         args.model_name = 'beibei'
     elif args.data_name == 'jdata':
         args.data_path = './data/jdata'
         args.behaviors = ['view', 'collect', 'cart', 'buy']
-        args.layers = [1, 1, 1, 1]
+        args.layers =  [args.cascade_layers] * len(args.behaviors)
+        args.parallel_layers = [args.parallel_layers] * len(args.behaviors)
         args.model_name = 'jdata'
+    elif args.data_name == 'JD':
+        args.data_path = './data/JD'
+        args.behaviors = ['click', 'collect', 'cart', 'buy']
+        args.layers =  [args.cascade_layers] * len(args.behaviors)
+        args.parallel_layers = [args.parallel_layers] * len(args.behaviors)
+        args.model_name = 'JD'
+    elif args.data_name == 'UB':
+        args.data_path = './data/UB'
+        args.behaviors = ['click', 'collect', 'cart', 'buy']
+        args.layers =  [args.cascade_layers] * len(args.behaviors)
+        args.parallel_layers = [args.parallel_layers] * len(args.behaviors)
+        args.model_name = 'UB'
     else:
         raise Exception('data_name cannot be None')
 
     TIME = time.strftime("%Y-%m-%d %H_%M_%S", time.localtime())
     args.TIME = TIME
     logfile = '{}_enb_{}_{}'.format(args.model_name, args.embedding_size, TIME)
-    args.train_writer = SummaryWriter('./log/train/' + logfile)
-    args.test_writer = SummaryWriter('./log/test/' + logfile)
-    logger.add('./log/{}/{}.log'.format(args.model_name, logfile), encoding='utf-8')
+    args.train_writer = SummaryWriter('./log/train/' + logfile)#训练Loss 曲线
+    args.test_writer = SummaryWriter('./log/test/' + logfile)#测试Loss 曲线
+    logger.add('./log/{}/{}.log'.format(args.model_name, logfile), encoding='utf-8')#日志
 
     start = time.time()
     dataset = DataSet(args)

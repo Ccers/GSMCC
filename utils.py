@@ -15,6 +15,7 @@ class BPRLoss(nn.Module):
 
     def forward(self, p_score, n_score):
         loss = -torch.log(self.gamma + torch.sigmoid(p_score - n_score))
+        #sigmoid 函数把任意实数压缩到 $(0, 1)$ 区间 取对数并取负 (-torch.log(...))
         loss = loss.mean()
 
         return loss
@@ -32,7 +33,7 @@ class EmbLoss(nn.Module):
     def forward(self, *embeddings):
         emb_loss = torch.zeros(1).to(embeddings[-1].device)
         for embedding in embeddings:
-            emb_loss += torch.norm(embedding, p=self.norm)
+            emb_loss += torch.norm(embedding, p=self.norm)#L2 范数 矩阵里所有的数字平方、求和、开根号
         emb_loss /= embeddings[-1].shape[0]
         return emb_loss
 

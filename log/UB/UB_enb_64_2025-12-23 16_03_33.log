@@ -1,0 +1,265 @@
+2025-12-23 16:03:36.482 | INFO     | __main__:<module>:108 - Namespace(TIME='2025-12-23 16_03_33', batch_size=1024, behaviors=['click', 'collect', 'cart', 'buy'], check_point='', data_name='UB', data_path='./data/UB', decay=0, device='cpu', embedding_size=64, epochs=200, if_load_model=False, layers=[1, 1, 1, 1], lr=0.01, message_dropout=0.25, metrics=['hit', 'ndcg'], min_epoch=5, model_name='UB', model_path='./check_point', node_dropout=0.75, reg_weight=0.001, test_batch_size=3072, test_writer=<torch.utils.tensorboard.writer.SummaryWriter object at 0x70016f1b2490>, topk=[10, 20, 50, 80], train_writer=<torch.utils.tensorboard.writer.SummaryWriter object at 0x70016f1a9e20>)
+2025-12-23 16:03:36.483 | INFO     | __main__:<module>:109 - CRGCN(
+  (message_dropout): Dropout(p=0.25, inplace=False)
+  (user_embedding): Embedding(20445, 64, padding_idx=0)
+  (item_embedding): Embedding(30950, 64, padding_idx=0)
+  (Graph_encoder): ModuleDict(
+    (click): GraphEncoder(
+      (gnn_layers): ModuleList(
+        (0): GCNConv(64, 64)
+      )
+      (dropout): Dropout(p=0.75, inplace=False)
+    )
+    (collect): GraphEncoder(
+      (gnn_layers): ModuleList(
+        (0): GCNConv(64, 64)
+      )
+      (dropout): Dropout(p=0.75, inplace=False)
+    )
+    (cart): GraphEncoder(
+      (gnn_layers): ModuleList(
+        (0): GCNConv(64, 64)
+      )
+      (dropout): Dropout(p=0.75, inplace=False)
+    )
+    (buy): GraphEncoder(
+      (gnn_layers): ModuleList(
+        (0): GCNConv(64, 64)
+      )
+      (dropout): Dropout(p=0.75, inplace=False)
+    )
+  )
+  (bpr_loss): BPRLoss()
+  (emb_loss): EmbLoss()
+)
+2025-12-23 16:05:19.284 | INFO     | trainer:_train_one_epoch:109 - epoch 1 102.80s Train loss is [2.1099] 
+2025-12-23 16:05:24.086 | INFO     | trainer:_train_one_epoch:117 - validate 1 cost time 4.80s, result: {'hit@10': 0.015, 'ndcg@10': 0.005, 'hit@20': 0.0222, 'ndcg@20': 0.0064, 'hit@50': 0.0368, 'ndcg@50': 0.0084, 'hit@80': 0.0522, 'ndcg@80': 0.0102} 
+2025-12-23 16:05:26.560 | INFO     | trainer:_train_one_epoch:126 - test 1 cost time 2.47s, result: {'hit@10': 0.0089, 'ndcg@10': 0.0034, 'hit@20': 0.0167, 'ndcg@20': 0.0048, 'hit@50': 0.0319, 'ndcg@50': 0.007, 'hit@80': 0.0426, 'ndcg@80': 0.0084} 
+2025-12-23 16:07:04.052 | INFO     | trainer:_train_one_epoch:109 - epoch 2 97.45s Train loss is [1.7873] 
+2025-12-23 16:07:07.502 | INFO     | trainer:_train_one_epoch:117 - validate 2 cost time 3.45s, result: {'hit@10': 0.02, 'ndcg@10': 0.0068, 'hit@20': 0.0292, 'ndcg@20': 0.0088, 'hit@50': 0.0488, 'ndcg@50': 0.0117, 'hit@80': 0.0655, 'ndcg@80': 0.0139} 
+2025-12-23 16:07:09.335 | INFO     | trainer:_train_one_epoch:126 - test 2 cost time 1.83s, result: {'hit@10': 0.0124, 'ndcg@10': 0.0048, 'hit@20': 0.0213, 'ndcg@20': 0.0064, 'hit@50': 0.04, 'ndcg@50': 0.0094, 'hit@80': 0.0545, 'ndcg@80': 0.0112} 
+2025-12-23 16:08:33.882 | INFO     | trainer:_train_one_epoch:109 - epoch 3 84.49s Train loss is [1.5211] 
+2025-12-23 16:08:37.409 | INFO     | trainer:_train_one_epoch:117 - validate 3 cost time 3.53s, result: {'hit@10': 0.0322, 'ndcg@10': 0.0126, 'hit@20': 0.0431, 'ndcg@20': 0.0147, 'hit@50': 0.0708, 'ndcg@50': 0.0191, 'hit@80': 0.0918, 'ndcg@80': 0.0219} 
+2025-12-23 16:08:39.220 | INFO     | trainer:_train_one_epoch:126 - test 3 cost time 1.81s, result: {'hit@10': 0.0216, 'ndcg@10': 0.0083, 'hit@20': 0.0325, 'ndcg@20': 0.0105, 'hit@50': 0.0543, 'ndcg@50': 0.0139, 'hit@80': 0.0722, 'ndcg@80': 0.0162} 
+2025-12-23 16:10:09.276 | INFO     | trainer:_train_one_epoch:109 - epoch 4 90.03s Train loss is [1.3297] 
+2025-12-23 16:10:12.777 | INFO     | trainer:_train_one_epoch:117 - validate 4 cost time 3.50s, result: {'hit@10': 0.0388, 'ndcg@10': 0.0159, 'hit@20': 0.057, 'ndcg@20': 0.0196, 'hit@50': 0.0881, 'ndcg@50': 0.0247, 'hit@80': 0.1113, 'ndcg@80': 0.0278} 
+2025-12-23 16:10:14.772 | INFO     | trainer:_train_one_epoch:126 - test 4 cost time 1.99s, result: {'hit@10': 0.0278, 'ndcg@10': 0.0114, 'hit@20': 0.0408, 'ndcg@20': 0.0141, 'hit@50': 0.0658, 'ndcg@50': 0.0181, 'hit@80': 0.0831, 'ndcg@80': 0.0205} 
+2025-12-23 16:11:35.173 | INFO     | trainer:_train_one_epoch:109 - epoch 5 80.30s Train loss is [1.2183] 
+2025-12-23 16:11:38.691 | INFO     | trainer:_train_one_epoch:117 - validate 5 cost time 3.52s, result: {'hit@10': 0.0472, 'ndcg@10': 0.0194, 'hit@20': 0.0651, 'ndcg@20': 0.0232, 'hit@50': 0.0978, 'ndcg@50': 0.0287, 'hit@80': 0.1204, 'ndcg@80': 0.0319} 
+2025-12-23 16:11:40.623 | INFO     | trainer:_train_one_epoch:126 - test 5 cost time 1.93s, result: {'hit@10': 0.0335, 'ndcg@10': 0.014, 'hit@20': 0.0475, 'ndcg@20': 0.0169, 'hit@50': 0.0726, 'ndcg@50': 0.0211, 'hit@80': 0.0943, 'ndcg@80': 0.0241} 
+2025-12-23 16:13:02.920 | INFO     | trainer:_train_one_epoch:109 - epoch 6 82.25s Train loss is [1.1487] 
+2025-12-23 16:13:06.516 | INFO     | trainer:_train_one_epoch:117 - validate 6 cost time 3.60s, result: {'hit@10': 0.0529, 'ndcg@10': 0.0217, 'hit@20': 0.0706, 'ndcg@20': 0.0257, 'hit@50': 0.1051, 'ndcg@50': 0.0314, 'hit@80': 0.1318, 'ndcg@80': 0.035} 
+2025-12-23 16:13:08.461 | INFO     | trainer:_train_one_epoch:126 - test 6 cost time 1.94s, result: {'hit@10': 0.0367, 'ndcg@10': 0.0156, 'hit@20': 0.052, 'ndcg@20': 0.0185, 'hit@50': 0.0816, 'ndcg@50': 0.0235, 'hit@80': 0.1034, 'ndcg@80': 0.0265} 
+2025-12-23 16:14:31.891 | INFO     | trainer:_train_one_epoch:109 - epoch 7 83.40s Train loss is [1.0911] 
+2025-12-23 16:14:35.416 | INFO     | trainer:_train_one_epoch:117 - validate 7 cost time 3.52s, result: {'hit@10': 0.0561, 'ndcg@10': 0.0233, 'hit@20': 0.0737, 'ndcg@20': 0.027, 'hit@50': 0.1101, 'ndcg@50': 0.0331, 'hit@80': 0.1365, 'ndcg@80': 0.0368} 
+2025-12-23 16:14:37.338 | INFO     | trainer:_train_one_epoch:126 - test 7 cost time 1.92s, result: {'hit@10': 0.0393, 'ndcg@10': 0.0168, 'hit@20': 0.0554, 'ndcg@20': 0.0201, 'hit@50': 0.0865, 'ndcg@50': 0.0253, 'hit@80': 0.1066, 'ndcg@80': 0.0283} 
+2025-12-23 16:16:01.648 | INFO     | trainer:_train_one_epoch:109 - epoch 8 84.23s Train loss is [1.0571] 
+2025-12-23 16:16:05.265 | INFO     | trainer:_train_one_epoch:117 - validate 8 cost time 3.62s, result: {'hit@10': 0.0591, 'ndcg@10': 0.0251, 'hit@20': 0.0783, 'ndcg@20': 0.0292, 'hit@50': 0.1149, 'ndcg@50': 0.0354, 'hit@80': 0.1415, 'ndcg@80': 0.0392} 
+2025-12-23 16:16:07.136 | INFO     | trainer:_train_one_epoch:126 - test 8 cost time 1.87s, result: {'hit@10': 0.0412, 'ndcg@10': 0.0182, 'hit@20': 0.0589, 'ndcg@20': 0.0217, 'hit@50': 0.0897, 'ndcg@50': 0.0268, 'hit@80': 0.1107, 'ndcg@80': 0.0298} 
+2025-12-23 16:17:29.516 | INFO     | trainer:_train_one_epoch:109 - epoch 9 82.35s Train loss is [1.0227] 
+2025-12-23 16:17:33.197 | INFO     | trainer:_train_one_epoch:117 - validate 9 cost time 3.68s, result: {'hit@10': 0.0608, 'ndcg@10': 0.0264, 'hit@20': 0.0819, 'ndcg@20': 0.031, 'hit@50': 0.1201, 'ndcg@50': 0.0374, 'hit@80': 0.1459, 'ndcg@80': 0.0409} 
+2025-12-23 16:17:35.028 | INFO     | trainer:_train_one_epoch:126 - test 9 cost time 1.83s, result: {'hit@10': 0.0435, 'ndcg@10': 0.0191, 'hit@20': 0.0609, 'ndcg@20': 0.0227, 'hit@50': 0.0914, 'ndcg@50': 0.0277, 'hit@80': 0.1135, 'ndcg@80': 0.0307} 
+2025-12-23 16:18:58.569 | INFO     | trainer:_train_one_epoch:109 - epoch 10 83.50s Train loss is [1.0003] 
+2025-12-23 16:19:02.333 | INFO     | trainer:_train_one_epoch:117 - validate 10 cost time 3.76s, result: {'hit@10': 0.0642, 'ndcg@10': 0.0274, 'hit@20': 0.0854, 'ndcg@20': 0.0321, 'hit@50': 0.1228, 'ndcg@50': 0.0384, 'hit@80': 0.1522, 'ndcg@80': 0.0424} 
+2025-12-23 16:19:04.237 | INFO     | trainer:_train_one_epoch:126 - test 10 cost time 1.90s, result: {'hit@10': 0.0454, 'ndcg@10': 0.0204, 'hit@20': 0.0629, 'ndcg@20': 0.0239, 'hit@50': 0.0933, 'ndcg@50': 0.029, 'hit@80': 0.1148, 'ndcg@80': 0.0319} 
+2025-12-23 16:20:44.131 | INFO     | trainer:_train_one_epoch:109 - epoch 11 99.84s Train loss is [0.9768] 
+2025-12-23 16:20:48.469 | INFO     | trainer:_train_one_epoch:117 - validate 11 cost time 4.34s, result: {'hit@10': 0.067, 'ndcg@10': 0.0288, 'hit@20': 0.0895, 'ndcg@20': 0.0335, 'hit@50': 0.1265, 'ndcg@50': 0.0398, 'hit@80': 0.1537, 'ndcg@80': 0.0437} 
+2025-12-23 16:20:50.670 | INFO     | trainer:_train_one_epoch:126 - test 11 cost time 2.20s, result: {'hit@10': 0.0464, 'ndcg@10': 0.0211, 'hit@20': 0.0643, 'ndcg@20': 0.0247, 'hit@50': 0.0964, 'ndcg@50': 0.03, 'hit@80': 0.1168, 'ndcg@80': 0.0328} 
+2025-12-23 16:22:39.422 | INFO     | trainer:_train_one_epoch:109 - epoch 12 108.71s Train loss is [0.9544] 
+2025-12-23 16:22:43.260 | INFO     | trainer:_train_one_epoch:117 - validate 12 cost time 3.84s, result: {'hit@10': 0.0692, 'ndcg@10': 0.0297, 'hit@20': 0.0917, 'ndcg@20': 0.0346, 'hit@50': 0.1277, 'ndcg@50': 0.0408, 'hit@80': 0.1575, 'ndcg@80': 0.0451} 
+2025-12-23 16:22:45.224 | INFO     | trainer:_train_one_epoch:126 - test 12 cost time 1.96s, result: {'hit@10': 0.0471, 'ndcg@10': 0.021, 'hit@20': 0.0657, 'ndcg@20': 0.0249, 'hit@50': 0.0975, 'ndcg@50': 0.0302, 'hit@80': 0.1174, 'ndcg@80': 0.033} 
+2025-12-23 16:24:12.517 | INFO     | trainer:_train_one_epoch:109 - epoch 13 87.24s Train loss is [0.9415] 
+2025-12-23 16:24:16.402 | INFO     | trainer:_train_one_epoch:117 - validate 13 cost time 3.88s, result: {'hit@10': 0.07, 'ndcg@10': 0.0304, 'hit@20': 0.092, 'ndcg@20': 0.0352, 'hit@50': 0.1329, 'ndcg@50': 0.0422, 'hit@80': 0.1619, 'ndcg@80': 0.0463} 
+2025-12-23 16:24:18.404 | INFO     | trainer:_train_one_epoch:126 - test 13 cost time 2.00s, result: {'hit@10': 0.0486, 'ndcg@10': 0.0213, 'hit@20': 0.0679, 'ndcg@20': 0.0252, 'hit@50': 0.0984, 'ndcg@50': 0.0303, 'hit@80': 0.1186, 'ndcg@80': 0.0332} 
+2025-12-23 16:25:51.045 | INFO     | trainer:_train_one_epoch:109 - epoch 14 92.59s Train loss is [0.9289] 
+2025-12-23 16:25:54.620 | INFO     | trainer:_train_one_epoch:117 - validate 14 cost time 3.57s, result: {'hit@10': 0.0714, 'ndcg@10': 0.0314, 'hit@20': 0.095, 'ndcg@20': 0.0365, 'hit@50': 0.1372, 'ndcg@50': 0.0437, 'hit@80': 0.1636, 'ndcg@80': 0.0476} 
+2025-12-23 16:25:56.453 | INFO     | trainer:_train_one_epoch:126 - test 14 cost time 1.83s, result: {'hit@10': 0.0497, 'ndcg@10': 0.0216, 'hit@20': 0.0659, 'ndcg@20': 0.0251, 'hit@50': 0.1012, 'ndcg@50': 0.0308, 'hit@80': 0.12, 'ndcg@80': 0.0336} 
+2025-12-23 16:27:25.590 | INFO     | trainer:_train_one_epoch:109 - epoch 15 89.10s Train loss is [0.9165] 
+2025-12-23 16:27:29.035 | INFO     | trainer:_train_one_epoch:117 - validate 15 cost time 3.44s, result: {'hit@10': 0.0743, 'ndcg@10': 0.0325, 'hit@20': 0.0973, 'ndcg@20': 0.0375, 'hit@50': 0.1413, 'ndcg@50': 0.0449, 'hit@80': 0.1669, 'ndcg@80': 0.0488} 
+2025-12-23 16:27:30.857 | INFO     | trainer:_train_one_epoch:126 - test 15 cost time 1.82s, result: {'hit@10': 0.0494, 'ndcg@10': 0.0215, 'hit@20': 0.0668, 'ndcg@20': 0.0252, 'hit@50': 0.1011, 'ndcg@50': 0.0308, 'hit@80': 0.1232, 'ndcg@80': 0.0339} 
+2025-12-23 16:29:00.155 | INFO     | trainer:_train_one_epoch:109 - epoch 16 89.26s Train loss is [0.9016] 
+2025-12-23 16:29:04.115 | INFO     | trainer:_train_one_epoch:117 - validate 16 cost time 3.96s, result: {'hit@10': 0.0765, 'ndcg@10': 0.0333, 'hit@20': 0.0984, 'ndcg@20': 0.0381, 'hit@50': 0.1431, 'ndcg@50': 0.0457, 'hit@80': 0.1699, 'ndcg@80': 0.0496} 
+2025-12-23 16:29:06.328 | INFO     | trainer:_train_one_epoch:126 - test 16 cost time 2.21s, result: {'hit@10': 0.0498, 'ndcg@10': 0.0217, 'hit@20': 0.068, 'ndcg@20': 0.0255, 'hit@50': 0.1032, 'ndcg@50': 0.0312, 'hit@80': 0.1245, 'ndcg@80': 0.0343} 
+2025-12-23 16:30:33.557 | INFO     | trainer:_train_one_epoch:109 - epoch 17 87.18s Train loss is [0.8918] 
+2025-12-23 16:30:37.394 | INFO     | trainer:_train_one_epoch:117 - validate 17 cost time 3.84s, result: {'hit@10': 0.0772, 'ndcg@10': 0.0343, 'hit@20': 0.1001, 'ndcg@20': 0.0395, 'hit@50': 0.1434, 'ndcg@50': 0.0468, 'hit@80': 0.1729, 'ndcg@80': 0.051} 
+2025-12-23 16:30:39.435 | INFO     | trainer:_train_one_epoch:126 - test 17 cost time 2.04s, result: {'hit@10': 0.0514, 'ndcg@10': 0.0223, 'hit@20': 0.0695, 'ndcg@20': 0.026, 'hit@50': 0.1025, 'ndcg@50': 0.0315, 'hit@80': 0.1241, 'ndcg@80': 0.0345} 
+2025-12-23 16:32:05.277 | INFO     | trainer:_train_one_epoch:109 - epoch 18 85.81s Train loss is [0.8839] 
+2025-12-23 16:32:09.198 | INFO     | trainer:_train_one_epoch:117 - validate 18 cost time 3.92s, result: {'hit@10': 0.077, 'ndcg@10': 0.0343, 'hit@20': 0.1037, 'ndcg@20': 0.0402, 'hit@50': 0.1458, 'ndcg@50': 0.0473, 'hit@80': 0.1731, 'ndcg@80': 0.0513} 
+2025-12-23 16:32:11.195 | INFO     | trainer:_train_one_epoch:126 - test 18 cost time 2.00s, result: {'hit@10': 0.0507, 'ndcg@10': 0.0226, 'hit@20': 0.0711, 'ndcg@20': 0.0268, 'hit@50': 0.1042, 'ndcg@50': 0.0323, 'hit@80': 0.1264, 'ndcg@80': 0.0353} 
+2025-12-23 16:33:37.863 | INFO     | trainer:_train_one_epoch:109 - epoch 19 86.63s Train loss is [0.8755] 
+2025-12-23 16:33:41.403 | INFO     | trainer:_train_one_epoch:117 - validate 19 cost time 3.54s, result: {'hit@10': 0.0791, 'ndcg@10': 0.0348, 'hit@20': 0.1041, 'ndcg@20': 0.0402, 'hit@50': 0.1487, 'ndcg@50': 0.0479, 'hit@80': 0.1751, 'ndcg@80': 0.0518} 
+2025-12-23 16:33:43.197 | INFO     | trainer:_train_one_epoch:126 - test 19 cost time 1.79s, result: {'hit@10': 0.0518, 'ndcg@10': 0.0226, 'hit@20': 0.0725, 'ndcg@20': 0.0269, 'hit@50': 0.106, 'ndcg@50': 0.0323, 'hit@80': 0.1289, 'ndcg@80': 0.0354} 
+2025-12-23 16:35:09.513 | INFO     | trainer:_train_one_epoch:109 - epoch 20 86.28s Train loss is [0.8682] 
+2025-12-23 16:35:13.787 | INFO     | trainer:_train_one_epoch:117 - validate 20 cost time 4.27s, result: {'hit@10': 0.0797, 'ndcg@10': 0.0349, 'hit@20': 0.1059, 'ndcg@20': 0.0406, 'hit@50': 0.1487, 'ndcg@50': 0.0479, 'hit@80': 0.1759, 'ndcg@80': 0.0519} 
+2025-12-23 16:35:15.851 | INFO     | trainer:_train_one_epoch:126 - test 20 cost time 2.06s, result: {'hit@10': 0.0513, 'ndcg@10': 0.0226, 'hit@20': 0.0731, 'ndcg@20': 0.0271, 'hit@50': 0.1079, 'ndcg@50': 0.0327, 'hit@80': 0.1307, 'ndcg@80': 0.0359} 
+2025-12-23 16:37:11.710 | INFO     | trainer:_train_one_epoch:109 - epoch 21 115.80s Train loss is [0.8581] 
+2025-12-23 16:37:17.296 | INFO     | trainer:_train_one_epoch:117 - validate 21 cost time 5.59s, result: {'hit@10': 0.0799, 'ndcg@10': 0.0357, 'hit@20': 0.1082, 'ndcg@20': 0.0416, 'hit@50': 0.1491, 'ndcg@50': 0.0487, 'hit@80': 0.1802, 'ndcg@80': 0.0532} 
+2025-12-23 16:37:19.510 | INFO     | trainer:_train_one_epoch:126 - test 21 cost time 2.21s, result: {'hit@10': 0.0532, 'ndcg@10': 0.0233, 'hit@20': 0.0744, 'ndcg@20': 0.0279, 'hit@50': 0.1085, 'ndcg@50': 0.0334, 'hit@80': 0.132, 'ndcg@80': 0.0367} 
+2025-12-23 16:38:55.106 | INFO     | trainer:_train_one_epoch:109 - epoch 22 95.56s Train loss is [0.8538] 
+2025-12-23 16:38:59.258 | INFO     | trainer:_train_one_epoch:117 - validate 22 cost time 4.15s, result: {'hit@10': 0.0827, 'ndcg@10': 0.0361, 'hit@20': 0.1087, 'ndcg@20': 0.0417, 'hit@50': 0.1515, 'ndcg@50': 0.0491, 'hit@80': 0.1793, 'ndcg@80': 0.0533} 
+2025-12-23 16:39:01.233 | INFO     | trainer:_train_one_epoch:126 - test 22 cost time 1.97s, result: {'hit@10': 0.0536, 'ndcg@10': 0.0234, 'hit@20': 0.0736, 'ndcg@20': 0.0276, 'hit@50': 0.11, 'ndcg@50': 0.0337, 'hit@80': 0.1324, 'ndcg@80': 0.0368} 
+2025-12-23 16:40:29.739 | INFO     | trainer:_train_one_epoch:109 - epoch 23 88.43s Train loss is [0.8460] 
+2025-12-23 16:40:33.628 | INFO     | trainer:_train_one_epoch:117 - validate 23 cost time 3.89s, result: {'hit@10': 0.082, 'ndcg@10': 0.0358, 'hit@20': 0.1084, 'ndcg@20': 0.0415, 'hit@50': 0.1502, 'ndcg@50': 0.0488, 'hit@80': 0.1778, 'ndcg@80': 0.0529} 
+2025-12-23 16:40:35.634 | INFO     | trainer:_train_one_epoch:126 - test 23 cost time 2.01s, result: {'hit@10': 0.0553, 'ndcg@10': 0.0236, 'hit@20': 0.0748, 'ndcg@20': 0.0276, 'hit@50': 0.1107, 'ndcg@50': 0.0337, 'hit@80': 0.1318, 'ndcg@80': 0.0366} 
+2025-12-23 16:42:04.360 | INFO     | trainer:_train_one_epoch:109 - epoch 24 88.73s Train loss is [0.8413] 
+2025-12-23 16:42:08.060 | INFO     | trainer:_train_one_epoch:117 - validate 24 cost time 3.70s, result: {'hit@10': 0.0799, 'ndcg@10': 0.0353, 'hit@20': 0.1087, 'ndcg@20': 0.0414, 'hit@50': 0.1487, 'ndcg@50': 0.0484, 'hit@80': 0.1787, 'ndcg@80': 0.0529} 
+2025-12-23 16:42:09.895 | INFO     | trainer:_train_one_epoch:126 - test 24 cost time 1.84s, result: {'hit@10': 0.0553, 'ndcg@10': 0.0234, 'hit@20': 0.0758, 'ndcg@20': 0.0278, 'hit@50': 0.1101, 'ndcg@50': 0.0335, 'hit@80': 0.1323, 'ndcg@80': 0.0366} 
+2025-12-23 16:43:37.999 | INFO     | trainer:_train_one_epoch:109 - epoch 25 88.10s Train loss is [0.8393] 
+2025-12-23 16:43:41.822 | INFO     | trainer:_train_one_epoch:117 - validate 25 cost time 3.82s, result: {'hit@10': 0.081, 'ndcg@10': 0.0356, 'hit@20': 0.1101, 'ndcg@20': 0.0417, 'hit@50': 0.1502, 'ndcg@50': 0.0489, 'hit@80': 0.1797, 'ndcg@80': 0.0532} 
+2025-12-23 16:43:43.719 | INFO     | trainer:_train_one_epoch:126 - test 25 cost time 1.90s, result: {'hit@10': 0.0558, 'ndcg@10': 0.0237, 'hit@20': 0.0765, 'ndcg@20': 0.028, 'hit@50': 0.1115, 'ndcg@50': 0.0339, 'hit@80': 0.1345, 'ndcg@80': 0.0371} 
+2025-12-23 16:45:12.995 | INFO     | trainer:_train_one_epoch:109 - epoch 26 89.24s Train loss is [0.8322] 
+2025-12-23 16:45:16.420 | INFO     | trainer:_train_one_epoch:117 - validate 26 cost time 3.42s, result: {'hit@10': 0.0817, 'ndcg@10': 0.0359, 'hit@20': 0.1114, 'ndcg@20': 0.0422, 'hit@50': 0.1518, 'ndcg@50': 0.0493, 'hit@80': 0.1815, 'ndcg@80': 0.0537} 
+2025-12-23 16:45:18.214 | INFO     | trainer:_train_one_epoch:126 - test 26 cost time 1.79s, result: {'hit@10': 0.0558, 'ndcg@10': 0.0238, 'hit@20': 0.0776, 'ndcg@20': 0.0282, 'hit@50': 0.1138, 'ndcg@50': 0.0343, 'hit@80': 0.1377, 'ndcg@80': 0.0376} 
+2025-12-23 16:46:41.849 | INFO     | trainer:_train_one_epoch:109 - epoch 27 83.60s Train loss is [0.8287] 
+2025-12-23 16:46:45.717 | INFO     | trainer:_train_one_epoch:117 - validate 27 cost time 3.87s, result: {'hit@10': 0.084, 'ndcg@10': 0.0362, 'hit@20': 0.1124, 'ndcg@20': 0.0424, 'hit@50': 0.1529, 'ndcg@50': 0.0495, 'hit@80': 0.1828, 'ndcg@80': 0.0538} 
+2025-12-23 16:46:47.580 | INFO     | trainer:_train_one_epoch:126 - test 27 cost time 1.86s, result: {'hit@10': 0.0568, 'ndcg@10': 0.0238, 'hit@20': 0.078, 'ndcg@20': 0.0283, 'hit@50': 0.1138, 'ndcg@50': 0.0343, 'hit@80': 0.1375, 'ndcg@80': 0.0376} 
+2025-12-23 16:48:14.295 | INFO     | trainer:_train_one_epoch:109 - epoch 28 86.69s Train loss is [0.8240] 
+2025-12-23 16:48:17.929 | INFO     | trainer:_train_one_epoch:117 - validate 28 cost time 3.63s, result: {'hit@10': 0.0855, 'ndcg@10': 0.0372, 'hit@20': 0.1118, 'ndcg@20': 0.0428, 'hit@50': 0.154, 'ndcg@50': 0.0502, 'hit@80': 0.182, 'ndcg@80': 0.0543} 
+2025-12-23 16:48:19.735 | INFO     | trainer:_train_one_epoch:126 - test 28 cost time 1.81s, result: {'hit@10': 0.0561, 'ndcg@10': 0.0239, 'hit@20': 0.0781, 'ndcg@20': 0.0284, 'hit@50': 0.1146, 'ndcg@50': 0.0346, 'hit@80': 0.1383, 'ndcg@80': 0.0379} 
+2025-12-23 16:49:47.941 | INFO     | trainer:_train_one_epoch:109 - epoch 29 88.21s Train loss is [0.8208] 
+2025-12-23 16:49:51.399 | INFO     | trainer:_train_one_epoch:117 - validate 29 cost time 3.46s, result: {'hit@10': 0.0863, 'ndcg@10': 0.0372, 'hit@20': 0.1122, 'ndcg@20': 0.0429, 'hit@50': 0.1536, 'ndcg@50': 0.0502, 'hit@80': 0.1825, 'ndcg@80': 0.0544} 
+2025-12-23 16:49:53.231 | INFO     | trainer:_train_one_epoch:126 - test 29 cost time 1.83s, result: {'hit@10': 0.0566, 'ndcg@10': 0.0238, 'hit@20': 0.0779, 'ndcg@20': 0.0282, 'hit@50': 0.1156, 'ndcg@50': 0.0345, 'hit@80': 0.1382, 'ndcg@80': 0.0377} 
+2025-12-23 16:51:36.502 | INFO     | trainer:_train_one_epoch:109 - epoch 30 103.27s Train loss is [0.8171] 
+2025-12-23 16:51:41.325 | INFO     | trainer:_train_one_epoch:117 - validate 30 cost time 4.82s, result: {'hit@10': 0.0847, 'ndcg@10': 0.0375, 'hit@20': 0.1124, 'ndcg@20': 0.0433, 'hit@50': 0.1545, 'ndcg@50': 0.0507, 'hit@80': 0.1833, 'ndcg@80': 0.0549} 
+2025-12-23 16:51:43.648 | INFO     | trainer:_train_one_epoch:126 - test 30 cost time 2.32s, result: {'hit@10': 0.0571, 'ndcg@10': 0.024, 'hit@20': 0.0778, 'ndcg@20': 0.0283, 'hit@50': 0.1155, 'ndcg@50': 0.0346, 'hit@80': 0.1386, 'ndcg@80': 0.0378} 
+2025-12-23 16:53:36.713 | INFO     | trainer:_train_one_epoch:109 - epoch 31 113.06s Train loss is [0.8097] 
+2025-12-23 16:53:41.271 | INFO     | trainer:_train_one_epoch:117 - validate 31 cost time 4.56s, result: {'hit@10': 0.0843, 'ndcg@10': 0.0379, 'hit@20': 0.1118, 'ndcg@20': 0.0438, 'hit@50': 0.155, 'ndcg@50': 0.0514, 'hit@80': 0.1841, 'ndcg@80': 0.0557} 
+2025-12-23 16:53:43.568 | INFO     | trainer:_train_one_epoch:126 - test 31 cost time 2.30s, result: {'hit@10': 0.0576, 'ndcg@10': 0.0245, 'hit@20': 0.0787, 'ndcg@20': 0.0288, 'hit@50': 0.1152, 'ndcg@50': 0.035, 'hit@80': 0.1373, 'ndcg@80': 0.0381} 
+2025-12-23 16:55:14.017 | INFO     | trainer:_train_one_epoch:109 - epoch 32 90.45s Train loss is [0.8075] 
+2025-12-23 16:55:18.318 | INFO     | trainer:_train_one_epoch:117 - validate 32 cost time 4.30s, result: {'hit@10': 0.0832, 'ndcg@10': 0.0376, 'hit@20': 0.1122, 'ndcg@20': 0.0437, 'hit@50': 0.1564, 'ndcg@50': 0.0514, 'hit@80': 0.1861, 'ndcg@80': 0.0557} 
+2025-12-23 16:55:20.231 | INFO     | trainer:_train_one_epoch:126 - test 32 cost time 1.91s, result: {'hit@10': 0.0567, 'ndcg@10': 0.0242, 'hit@20': 0.0801, 'ndcg@20': 0.0288, 'hit@50': 0.115, 'ndcg@50': 0.0349, 'hit@80': 0.1377, 'ndcg@80': 0.0381} 
+2025-12-23 16:56:49.792 | INFO     | trainer:_train_one_epoch:109 - epoch 33 89.56s Train loss is [0.8081] 
+2025-12-23 16:56:53.675 | INFO     | trainer:_train_one_epoch:117 - validate 33 cost time 3.88s, result: {'hit@10': 0.0851, 'ndcg@10': 0.0381, 'hit@20': 0.1125, 'ndcg@20': 0.0439, 'hit@50': 0.1577, 'ndcg@50': 0.0517, 'hit@80': 0.1869, 'ndcg@80': 0.0559} 
+2025-12-23 16:56:55.529 | INFO     | trainer:_train_one_epoch:126 - test 33 cost time 1.85s, result: {'hit@10': 0.0571, 'ndcg@10': 0.024, 'hit@20': 0.0799, 'ndcg@20': 0.0285, 'hit@50': 0.1156, 'ndcg@50': 0.0348, 'hit@80': 0.1388, 'ndcg@80': 0.0381} 
+2025-12-23 16:58:16.815 | INFO     | trainer:_train_one_epoch:109 - epoch 34 81.25s Train loss is [0.8033] 
+2025-12-23 16:58:20.738 | INFO     | trainer:_train_one_epoch:117 - validate 34 cost time 3.92s, result: {'hit@10': 0.0858, 'ndcg@10': 0.0382, 'hit@20': 0.1134, 'ndcg@20': 0.0441, 'hit@50': 0.157, 'ndcg@50': 0.0517, 'hit@80': 0.1847, 'ndcg@80': 0.0558} 
+2025-12-23 16:58:22.633 | INFO     | trainer:_train_one_epoch:126 - test 34 cost time 1.89s, result: {'hit@10': 0.0577, 'ndcg@10': 0.0245, 'hit@20': 0.0813, 'ndcg@20': 0.0291, 'hit@50': 0.1164, 'ndcg@50': 0.0352, 'hit@80': 0.1383, 'ndcg@80': 0.0384} 
+2025-12-23 16:59:48.820 | INFO     | trainer:_train_one_epoch:109 - epoch 35 86.14s Train loss is [0.8014] 
+2025-12-23 16:59:52.551 | INFO     | trainer:_train_one_epoch:117 - validate 35 cost time 3.73s, result: {'hit@10': 0.0878, 'ndcg@10': 0.039, 'hit@20': 0.1146, 'ndcg@20': 0.0448, 'hit@50': 0.1582, 'ndcg@50': 0.0522, 'hit@80': 0.1859, 'ndcg@80': 0.0562} 
+2025-12-23 16:59:54.505 | INFO     | trainer:_train_one_epoch:126 - test 35 cost time 1.95s, result: {'hit@10': 0.0576, 'ndcg@10': 0.0243, 'hit@20': 0.0812, 'ndcg@20': 0.0288, 'hit@50': 0.1182, 'ndcg@50': 0.0352, 'hit@80': 0.1388, 'ndcg@80': 0.0382} 
+2025-12-23 17:01:20.041 | INFO     | trainer:_train_one_epoch:109 - epoch 36 85.50s Train loss is [0.8000] 
+2025-12-23 17:01:23.834 | INFO     | trainer:_train_one_epoch:117 - validate 36 cost time 3.79s, result: {'hit@10': 0.0867, 'ndcg@10': 0.039, 'hit@20': 0.1146, 'ndcg@20': 0.0449, 'hit@50': 0.1569, 'ndcg@50': 0.0521, 'hit@80': 0.1856, 'ndcg@80': 0.0564} 
+2025-12-23 17:01:25.757 | INFO     | trainer:_train_one_epoch:126 - test 36 cost time 1.92s, result: {'hit@10': 0.0579, 'ndcg@10': 0.0243, 'hit@20': 0.0813, 'ndcg@20': 0.0289, 'hit@50': 0.1178, 'ndcg@50': 0.0352, 'hit@80': 0.1392, 'ndcg@80': 0.0383} 
+2025-12-23 17:02:52.333 | INFO     | trainer:_train_one_epoch:109 - epoch 37 86.57s Train loss is [0.7989] 
+2025-12-23 17:02:55.988 | INFO     | trainer:_train_one_epoch:117 - validate 37 cost time 3.65s, result: {'hit@10': 0.0883, 'ndcg@10': 0.0391, 'hit@20': 0.1132, 'ndcg@20': 0.0444, 'hit@50': 0.1592, 'ndcg@50': 0.0523, 'hit@80': 0.1883, 'ndcg@80': 0.0566} 
+2025-12-23 17:02:57.842 | INFO     | trainer:_train_one_epoch:126 - test 37 cost time 1.85s, result: {'hit@10': 0.0585, 'ndcg@10': 0.0246, 'hit@20': 0.0811, 'ndcg@20': 0.0291, 'hit@50': 0.1175, 'ndcg@50': 0.0353, 'hit@80': 0.1402, 'ndcg@80': 0.0386} 
+2025-12-23 17:04:23.786 | INFO     | trainer:_train_one_epoch:109 - epoch 38 85.94s Train loss is [0.7961] 
+2025-12-23 17:04:27.714 | INFO     | trainer:_train_one_epoch:117 - validate 38 cost time 3.93s, result: {'hit@10': 0.0876, 'ndcg@10': 0.0385, 'hit@20': 0.1133, 'ndcg@20': 0.044, 'hit@50': 0.1575, 'ndcg@50': 0.0518, 'hit@80': 0.1879, 'ndcg@80': 0.0561} 
+2025-12-23 17:04:29.601 | INFO     | trainer:_train_one_epoch:126 - test 38 cost time 1.89s, result: {'hit@10': 0.0588, 'ndcg@10': 0.0252, 'hit@20': 0.0819, 'ndcg@20': 0.0297, 'hit@50': 0.1178, 'ndcg@50': 0.0359, 'hit@80': 0.1402, 'ndcg@80': 0.0392} 
+2025-12-23 17:05:58.132 | INFO     | trainer:_train_one_epoch:109 - epoch 39 88.53s Train loss is [0.7913] 
+2025-12-23 17:06:02.313 | INFO     | trainer:_train_one_epoch:117 - validate 39 cost time 4.18s, result: {'hit@10': 0.0885, 'ndcg@10': 0.0384, 'hit@20': 0.114, 'ndcg@20': 0.044, 'hit@50': 0.1588, 'ndcg@50': 0.0518, 'hit@80': 0.1891, 'ndcg@80': 0.0561} 
+2025-12-23 17:06:04.448 | INFO     | trainer:_train_one_epoch:126 - test 39 cost time 2.14s, result: {'hit@10': 0.0589, 'ndcg@10': 0.0255, 'hit@20': 0.0819, 'ndcg@20': 0.03, 'hit@50': 0.1177, 'ndcg@50': 0.0362, 'hit@80': 0.1407, 'ndcg@80': 0.0395} 
+2025-12-23 17:07:54.393 | INFO     | trainer:_train_one_epoch:109 - epoch 40 109.94s Train loss is [0.7912] 
+2025-12-23 17:07:59.267 | INFO     | trainer:_train_one_epoch:117 - validate 40 cost time 4.87s, result: {'hit@10': 0.0883, 'ndcg@10': 0.0387, 'hit@20': 0.1156, 'ndcg@20': 0.0445, 'hit@50': 0.1591, 'ndcg@50': 0.0522, 'hit@80': 0.189, 'ndcg@80': 0.0564} 
+2025-12-23 17:08:01.776 | INFO     | trainer:_train_one_epoch:126 - test 40 cost time 2.51s, result: {'hit@10': 0.059, 'ndcg@10': 0.0256, 'hit@20': 0.0817, 'ndcg@20': 0.0301, 'hit@50': 0.1189, 'ndcg@50': 0.0366, 'hit@80': 0.1415, 'ndcg@80': 0.0399} 
+2025-12-23 17:09:45.899 | INFO     | trainer:_train_one_epoch:109 - epoch 41 104.07s Train loss is [0.7926] 
+2025-12-23 17:09:49.930 | INFO     | trainer:_train_one_epoch:117 - validate 41 cost time 4.03s, result: {'hit@10': 0.0888, 'ndcg@10': 0.039, 'hit@20': 0.1158, 'ndcg@20': 0.0447, 'hit@50': 0.1606, 'ndcg@50': 0.0525, 'hit@80': 0.1909, 'ndcg@80': 0.057} 
+2025-12-23 17:09:51.795 | INFO     | trainer:_train_one_epoch:126 - test 41 cost time 1.86s, result: {'hit@10': 0.0599, 'ndcg@10': 0.026, 'hit@20': 0.0821, 'ndcg@20': 0.0304, 'hit@50': 0.1193, 'ndcg@50': 0.0368, 'hit@80': 0.142, 'ndcg@80': 0.0399} 
+2025-12-23 17:11:18.527 | INFO     | trainer:_train_one_epoch:109 - epoch 42 86.69s Train loss is [0.7877] 
+2025-12-23 17:11:22.412 | INFO     | trainer:_train_one_epoch:117 - validate 42 cost time 3.88s, result: {'hit@10': 0.0879, 'ndcg@10': 0.0387, 'hit@20': 0.116, 'ndcg@20': 0.0445, 'hit@50': 0.1625, 'ndcg@50': 0.0527, 'hit@80': 0.1905, 'ndcg@80': 0.0569} 
+2025-12-23 17:11:24.417 | INFO     | trainer:_train_one_epoch:126 - test 42 cost time 2.00s, result: {'hit@10': 0.0589, 'ndcg@10': 0.0256, 'hit@20': 0.0798, 'ndcg@20': 0.0297, 'hit@50': 0.1189, 'ndcg@50': 0.0362, 'hit@80': 0.1413, 'ndcg@80': 0.0395} 
+2025-12-23 17:12:46.032 | INFO     | trainer:_train_one_epoch:109 - epoch 43 81.58s Train loss is [0.7842] 
+2025-12-23 17:12:49.356 | INFO     | trainer:_train_one_epoch:117 - validate 43 cost time 3.32s, result: {'hit@10': 0.0877, 'ndcg@10': 0.0387, 'hit@20': 0.1158, 'ndcg@20': 0.0445, 'hit@50': 0.1625, 'ndcg@50': 0.0528, 'hit@80': 0.1905, 'ndcg@80': 0.0569} 
+2025-12-23 17:12:51.166 | INFO     | trainer:_train_one_epoch:126 - test 43 cost time 1.81s, result: {'hit@10': 0.0586, 'ndcg@10': 0.0254, 'hit@20': 0.0799, 'ndcg@20': 0.0298, 'hit@50': 0.1193, 'ndcg@50': 0.0363, 'hit@80': 0.1427, 'ndcg@80': 0.0397} 
+2025-12-23 17:14:13.313 | INFO     | trainer:_train_one_epoch:109 - epoch 44 82.15s Train loss is [0.7828] 
+2025-12-23 17:14:16.960 | INFO     | trainer:_train_one_epoch:117 - validate 44 cost time 3.65s, result: {'hit@10': 0.0887, 'ndcg@10': 0.0388, 'hit@20': 0.1154, 'ndcg@20': 0.0444, 'hit@50': 0.1623, 'ndcg@50': 0.0526, 'hit@80': 0.1909, 'ndcg@80': 0.0567} 
+2025-12-23 17:14:18.806 | INFO     | trainer:_train_one_epoch:126 - test 44 cost time 1.85s, result: {'hit@10': 0.0591, 'ndcg@10': 0.0255, 'hit@20': 0.0828, 'ndcg@20': 0.03, 'hit@50': 0.1179, 'ndcg@50': 0.036, 'hit@80': 0.1414, 'ndcg@80': 0.0395} 
+2025-12-23 17:15:41.788 | INFO     | trainer:_train_one_epoch:109 - epoch 45 82.98s Train loss is [0.7841] 
+2025-12-23 17:15:45.443 | INFO     | trainer:_train_one_epoch:117 - validate 45 cost time 3.65s, result: {'hit@10': 0.0891, 'ndcg@10': 0.0391, 'hit@20': 0.1158, 'ndcg@20': 0.0446, 'hit@50': 0.1643, 'ndcg@50': 0.0531, 'hit@80': 0.1918, 'ndcg@80': 0.0571} 
+2025-12-23 17:15:47.292 | INFO     | trainer:_train_one_epoch:126 - test 45 cost time 1.85s, result: {'hit@10': 0.06, 'ndcg@10': 0.0261, 'hit@20': 0.0828, 'ndcg@20': 0.0305, 'hit@50': 0.1187, 'ndcg@50': 0.0365, 'hit@80': 0.1407, 'ndcg@80': 0.0398} 
+2025-12-23 17:17:12.457 | INFO     | trainer:_train_one_epoch:109 - epoch 46 85.16s Train loss is [0.7813] 
+2025-12-23 17:17:16.440 | INFO     | trainer:_train_one_epoch:117 - validate 46 cost time 3.98s, result: {'hit@10': 0.0887, 'ndcg@10': 0.0391, 'hit@20': 0.1154, 'ndcg@20': 0.0449, 'hit@50': 0.1647, 'ndcg@50': 0.0534, 'hit@80': 0.1919, 'ndcg@80': 0.0574} 
+2025-12-23 17:17:18.254 | INFO     | trainer:_train_one_epoch:126 - test 46 cost time 1.81s, result: {'hit@10': 0.0604, 'ndcg@10': 0.0263, 'hit@20': 0.0824, 'ndcg@20': 0.0306, 'hit@50': 0.1191, 'ndcg@50': 0.0367, 'hit@80': 0.1402, 'ndcg@80': 0.0399} 
+2025-12-23 17:18:41.256 | INFO     | trainer:_train_one_epoch:109 - epoch 47 83.00s Train loss is [0.7781] 
+2025-12-23 17:18:45.074 | INFO     | trainer:_train_one_epoch:117 - validate 47 cost time 3.82s, result: {'hit@10': 0.0901, 'ndcg@10': 0.0398, 'hit@20': 0.1152, 'ndcg@20': 0.0452, 'hit@50': 0.1633, 'ndcg@50': 0.0534, 'hit@80': 0.1915, 'ndcg@80': 0.0577} 
+2025-12-23 17:18:46.890 | INFO     | trainer:_train_one_epoch:126 - test 47 cost time 1.82s, result: {'hit@10': 0.0609, 'ndcg@10': 0.0265, 'hit@20': 0.0804, 'ndcg@20': 0.0303, 'hit@50': 0.1168, 'ndcg@50': 0.0366, 'hit@80': 0.1418, 'ndcg@80': 0.0402} 
+2025-12-23 17:20:28.803 | INFO     | trainer:_train_one_epoch:109 - epoch 48 101.91s Train loss is [0.7771] 
+2025-12-23 17:20:33.257 | INFO     | trainer:_train_one_epoch:117 - validate 48 cost time 4.45s, result: {'hit@10': 0.0919, 'ndcg@10': 0.0401, 'hit@20': 0.1177, 'ndcg@20': 0.0455, 'hit@50': 0.1632, 'ndcg@50': 0.0534, 'hit@80': 0.192, 'ndcg@80': 0.0579} 
+2025-12-23 17:20:35.614 | INFO     | trainer:_train_one_epoch:126 - test 48 cost time 2.36s, result: {'hit@10': 0.0611, 'ndcg@10': 0.0264, 'hit@20': 0.0817, 'ndcg@20': 0.0307, 'hit@50': 0.1171, 'ndcg@50': 0.0366, 'hit@80': 0.1405, 'ndcg@80': 0.04} 
+2025-12-23 17:22:10.697 | INFO     | trainer:_train_one_epoch:109 - epoch 49 95.05s Train loss is [0.7734] 
+2025-12-23 17:22:14.695 | INFO     | trainer:_train_one_epoch:117 - validate 49 cost time 4.00s, result: {'hit@10': 0.0913, 'ndcg@10': 0.0395, 'hit@20': 0.1181, 'ndcg@20': 0.0453, 'hit@50': 0.1638, 'ndcg@50': 0.0532, 'hit@80': 0.1934, 'ndcg@80': 0.0578} 
+2025-12-23 17:22:16.545 | INFO     | trainer:_train_one_epoch:126 - test 49 cost time 1.85s, result: {'hit@10': 0.0615, 'ndcg@10': 0.0267, 'hit@20': 0.0816, 'ndcg@20': 0.0308, 'hit@50': 0.1174, 'ndcg@50': 0.0368, 'hit@80': 0.1407, 'ndcg@80': 0.0402} 
+2025-12-23 17:23:38.887 | INFO     | trainer:_train_one_epoch:109 - epoch 50 82.30s Train loss is [0.7771] 
+2025-12-23 17:23:42.477 | INFO     | trainer:_train_one_epoch:117 - validate 50 cost time 3.59s, result: {'hit@10': 0.0922, 'ndcg@10': 0.0398, 'hit@20': 0.1186, 'ndcg@20': 0.0457, 'hit@50': 0.165, 'ndcg@50': 0.0538, 'hit@80': 0.1923, 'ndcg@80': 0.058} 
+2025-12-23 17:23:44.492 | INFO     | trainer:_train_one_epoch:126 - test 50 cost time 2.01s, result: {'hit@10': 0.0609, 'ndcg@10': 0.0267, 'hit@20': 0.0817, 'ndcg@20': 0.031, 'hit@50': 0.1197, 'ndcg@50': 0.0372, 'hit@80': 0.1413, 'ndcg@80': 0.0404} 
+2025-12-23 17:25:04.651 | INFO     | trainer:_train_one_epoch:109 - epoch 51 80.13s Train loss is [0.7707] 
+2025-12-23 17:25:08.151 | INFO     | trainer:_train_one_epoch:117 - validate 51 cost time 3.50s, result: {'hit@10': 0.0919, 'ndcg@10': 0.0398, 'hit@20': 0.12, 'ndcg@20': 0.0461, 'hit@50': 0.1636, 'ndcg@50': 0.0537, 'hit@80': 0.192, 'ndcg@80': 0.0579} 
+2025-12-23 17:25:09.965 | INFO     | trainer:_train_one_epoch:126 - test 51 cost time 1.81s, result: {'hit@10': 0.0612, 'ndcg@10': 0.0266, 'hit@20': 0.0811, 'ndcg@20': 0.0308, 'hit@50': 0.1186, 'ndcg@50': 0.037, 'hit@80': 0.1401, 'ndcg@80': 0.0402} 
+2025-12-23 17:26:31.733 | INFO     | trainer:_train_one_epoch:109 - epoch 52 81.74s Train loss is [0.7745] 
+2025-12-23 17:26:35.555 | INFO     | trainer:_train_one_epoch:117 - validate 52 cost time 3.82s, result: {'hit@10': 0.0918, 'ndcg@10': 0.0395, 'hit@20': 0.1202, 'ndcg@20': 0.0458, 'hit@50': 0.1633, 'ndcg@50': 0.0533, 'hit@80': 0.1925, 'ndcg@80': 0.0576} 
+2025-12-23 17:26:37.430 | INFO     | trainer:_train_one_epoch:126 - test 52 cost time 1.87s, result: {'hit@10': 0.0618, 'ndcg@10': 0.027, 'hit@20': 0.0813, 'ndcg@20': 0.031, 'hit@50': 0.1191, 'ndcg@50': 0.0372, 'hit@80': 0.1411, 'ndcg@80': 0.0405} 
+2025-12-23 17:28:00.416 | INFO     | trainer:_train_one_epoch:109 - epoch 53 82.97s Train loss is [0.7753] 
+2025-12-23 17:28:04.219 | INFO     | trainer:_train_one_epoch:117 - validate 53 cost time 3.80s, result: {'hit@10': 0.0905, 'ndcg@10': 0.0391, 'hit@20': 0.1204, 'ndcg@20': 0.0456, 'hit@50': 0.1642, 'ndcg@50': 0.053, 'hit@80': 0.19, 'ndcg@80': 0.0571} 
+2025-12-23 17:28:06.133 | INFO     | trainer:_train_one_epoch:126 - test 53 cost time 1.91s, result: {'hit@10': 0.0602, 'ndcg@10': 0.0264, 'hit@20': 0.0807, 'ndcg@20': 0.0306, 'hit@50': 0.1192, 'ndcg@50': 0.037, 'hit@80': 0.1413, 'ndcg@80': 0.0402} 
+2025-12-23 17:29:28.742 | INFO     | trainer:_train_one_epoch:109 - epoch 54 82.58s Train loss is [0.7698] 
+2025-12-23 17:29:32.097 | INFO     | trainer:_train_one_epoch:117 - validate 54 cost time 3.35s, result: {'hit@10': 0.091, 'ndcg@10': 0.0393, 'hit@20': 0.1209, 'ndcg@20': 0.0456, 'hit@50': 0.166, 'ndcg@50': 0.0532, 'hit@80': 0.1905, 'ndcg@80': 0.0572} 
+2025-12-23 17:29:33.885 | INFO     | trainer:_train_one_epoch:126 - test 54 cost time 1.79s, result: {'hit@10': 0.06, 'ndcg@10': 0.0267, 'hit@20': 0.0801, 'ndcg@20': 0.0308, 'hit@50': 0.12, 'ndcg@50': 0.0374, 'hit@80': 0.142, 'ndcg@80': 0.0406} 
+2025-12-23 17:30:55.451 | INFO     | trainer:_train_one_epoch:109 - epoch 55 81.54s Train loss is [0.7672] 
+2025-12-23 17:30:59.460 | INFO     | trainer:_train_one_epoch:117 - validate 55 cost time 4.01s, result: {'hit@10': 0.0914, 'ndcg@10': 0.0395, 'hit@20': 0.1217, 'ndcg@20': 0.0459, 'hit@50': 0.1645, 'ndcg@50': 0.0533, 'hit@80': 0.1914, 'ndcg@80': 0.0573} 
+2025-12-23 17:31:01.425 | INFO     | trainer:_train_one_epoch:126 - test 55 cost time 1.96s, result: {'hit@10': 0.0595, 'ndcg@10': 0.0265, 'hit@20': 0.0812, 'ndcg@20': 0.0308, 'hit@50': 0.121, 'ndcg@50': 0.0374, 'hit@80': 0.1422, 'ndcg@80': 0.0405} 
+2025-12-23 17:32:35.026 | INFO     | trainer:_train_one_epoch:109 - epoch 56 93.55s Train loss is [0.7671] 
+2025-12-23 17:32:39.589 | INFO     | trainer:_train_one_epoch:117 - validate 56 cost time 4.56s, result: {'hit@10': 0.0914, 'ndcg@10': 0.0393, 'hit@20': 0.1213, 'ndcg@20': 0.0456, 'hit@50': 0.166, 'ndcg@50': 0.0534, 'hit@80': 0.1924, 'ndcg@80': 0.0574} 
+2025-12-23 17:32:41.945 | INFO     | trainer:_train_one_epoch:126 - test 56 cost time 2.36s, result: {'hit@10': 0.0598, 'ndcg@10': 0.0267, 'hit@20': 0.0826, 'ndcg@20': 0.0312, 'hit@50': 0.1212, 'ndcg@50': 0.0378, 'hit@80': 0.1431, 'ndcg@80': 0.041} 
+2025-12-23 17:34:19.451 | INFO     | trainer:_train_one_epoch:109 - epoch 57 97.51s Train loss is [0.7696] 
+2025-12-23 17:34:23.588 | INFO     | trainer:_train_one_epoch:117 - validate 57 cost time 4.14s, result: {'hit@10': 0.0914, 'ndcg@10': 0.0397, 'hit@20': 0.1202, 'ndcg@20': 0.046, 'hit@50': 0.1672, 'ndcg@50': 0.0539, 'hit@80': 0.1925, 'ndcg@80': 0.0578} 
+2025-12-23 17:34:25.606 | INFO     | trainer:_train_one_epoch:126 - test 57 cost time 2.02s, result: {'hit@10': 0.0599, 'ndcg@10': 0.0262, 'hit@20': 0.0834, 'ndcg@20': 0.031, 'hit@50': 0.1205, 'ndcg@50': 0.0373, 'hit@80': 0.1432, 'ndcg@80': 0.0407} 
+2025-12-23 17:35:47.301 | INFO     | trainer:_train_one_epoch:109 - epoch 58 81.70s Train loss is [0.7703] 
+2025-12-23 17:35:50.994 | INFO     | trainer:_train_one_epoch:117 - validate 58 cost time 3.69s, result: {'hit@10': 0.0908, 'ndcg@10': 0.0397, 'hit@20': 0.1193, 'ndcg@20': 0.0459, 'hit@50': 0.167, 'ndcg@50': 0.0542, 'hit@80': 0.1919, 'ndcg@80': 0.0579} 
+2025-12-23 17:35:52.921 | INFO     | trainer:_train_one_epoch:126 - test 58 cost time 1.93s, result: {'hit@10': 0.0594, 'ndcg@10': 0.0263, 'hit@20': 0.0826, 'ndcg@20': 0.031, 'hit@50': 0.1202, 'ndcg@50': 0.0374, 'hit@80': 0.1437, 'ndcg@80': 0.0408} 
+2025-12-23 17:37:12.682 | INFO     | trainer:_train_one_epoch:109 - epoch 59 79.76s Train loss is [0.7674] 
+2025-12-23 17:37:16.162 | INFO     | trainer:_train_one_epoch:117 - validate 59 cost time 3.48s, result: {'hit@10': 0.0915, 'ndcg@10': 0.0401, 'hit@20': 0.1197, 'ndcg@20': 0.0462, 'hit@50': 0.1678, 'ndcg@50': 0.0547, 'hit@80': 0.1929, 'ndcg@80': 0.0583} 
+2025-12-23 17:37:18.228 | INFO     | trainer:_train_one_epoch:126 - test 59 cost time 2.07s, result: {'hit@10': 0.0611, 'ndcg@10': 0.027, 'hit@20': 0.083, 'ndcg@20': 0.0315, 'hit@50': 0.1196, 'ndcg@50': 0.0378, 'hit@80': 0.1415, 'ndcg@80': 0.041} 
+2025-12-23 17:38:38.479 | INFO     | trainer:_train_one_epoch:109 - epoch 60 80.25s Train loss is [0.7683] 
+2025-12-23 17:38:42.114 | INFO     | trainer:_train_one_epoch:117 - validate 60 cost time 3.63s, result: {'hit@10': 0.0919, 'ndcg@10': 0.0398, 'hit@20': 0.1188, 'ndcg@20': 0.0457, 'hit@50': 0.1656, 'ndcg@50': 0.0538, 'hit@80': 0.1919, 'ndcg@80': 0.0576} 
+2025-12-23 17:38:43.897 | INFO     | trainer:_train_one_epoch:126 - test 60 cost time 1.78s, result: {'hit@10': 0.0608, 'ndcg@10': 0.0267, 'hit@20': 0.0849, 'ndcg@20': 0.0317, 'hit@50': 0.1187, 'ndcg@50': 0.0375, 'hit@80': 0.1407, 'ndcg@80': 0.0408} 
+2025-12-23 17:40:07.194 | INFO     | trainer:_train_one_epoch:109 - epoch 61 83.30s Train loss is [0.7645] 
+2025-12-23 17:40:10.813 | INFO     | trainer:_train_one_epoch:117 - validate 61 cost time 3.62s, result: {'hit@10': 0.0917, 'ndcg@10': 0.0398, 'hit@20': 0.1178, 'ndcg@20': 0.0458, 'hit@50': 0.1652, 'ndcg@50': 0.0541, 'hit@80': 0.1927, 'ndcg@80': 0.058} 
+2025-12-23 17:40:12.603 | INFO     | trainer:_train_one_epoch:126 - test 61 cost time 1.79s, result: {'hit@10': 0.0621, 'ndcg@10': 0.0271, 'hit@20': 0.0844, 'ndcg@20': 0.0318, 'hit@50': 0.1188, 'ndcg@50': 0.0377, 'hit@80': 0.1405, 'ndcg@80': 0.0409} 
+2025-12-23 17:41:34.478 | INFO     | trainer:_train_one_epoch:109 - epoch 62 81.87s Train loss is [0.7636] 
+2025-12-23 17:41:38.074 | INFO     | trainer:_train_one_epoch:117 - validate 62 cost time 3.60s, result: {'hit@10': 0.0905, 'ndcg@10': 0.0396, 'hit@20': 0.1165, 'ndcg@20': 0.0455, 'hit@50': 0.1654, 'ndcg@50': 0.054, 'hit@80': 0.1907, 'ndcg@80': 0.0577} 
+2025-12-23 17:41:39.893 | INFO     | trainer:_train_one_epoch:126 - test 62 cost time 1.82s, result: {'hit@10': 0.0622, 'ndcg@10': 0.0274, 'hit@20': 0.0853, 'ndcg@20': 0.0321, 'hit@50': 0.1178, 'ndcg@50': 0.0378, 'hit@80': 0.1414, 'ndcg@80': 0.0412} 
+2025-12-23 17:43:01.856 | INFO     | trainer:_train_one_epoch:109 - epoch 63 81.96s Train loss is [0.7622] 
+2025-12-23 17:43:05.537 | INFO     | trainer:_train_one_epoch:117 - validate 63 cost time 3.68s, result: {'hit@10': 0.0899, 'ndcg@10': 0.0397, 'hit@20': 0.117, 'ndcg@20': 0.0458, 'hit@50': 0.1656, 'ndcg@50': 0.0542, 'hit@80': 0.1892, 'ndcg@80': 0.0577} 
+2025-12-23 17:43:07.452 | INFO     | trainer:_train_one_epoch:126 - test 63 cost time 1.91s, result: {'hit@10': 0.0622, 'ndcg@10': 0.0272, 'hit@20': 0.0837, 'ndcg@20': 0.0317, 'hit@50': 0.1169, 'ndcg@50': 0.0375, 'hit@80': 0.1419, 'ndcg@80': 0.041} 
+2025-12-23 17:44:36.542 | INFO     | trainer:_train_one_epoch:109 - epoch 64 89.09s Train loss is [0.7653] 
+2025-12-23 17:44:40.708 | INFO     | trainer:_train_one_epoch:117 - validate 64 cost time 4.17s, result: {'hit@10': 0.0896, 'ndcg@10': 0.0399, 'hit@20': 0.1181, 'ndcg@20': 0.046, 'hit@50': 0.1659, 'ndcg@50': 0.0543, 'hit@80': 0.1898, 'ndcg@80': 0.0579} 
+2025-12-23 17:44:42.640 | INFO     | trainer:_train_one_epoch:126 - test 64 cost time 1.93s, result: {'hit@10': 0.0625, 'ndcg@10': 0.0273, 'hit@20': 0.0834, 'ndcg@20': 0.0316, 'hit@50': 0.1166, 'ndcg@50': 0.0374, 'hit@80': 0.1414, 'ndcg@80': 0.0409} 
+2025-12-23 17:46:25.420 | INFO     | trainer:_train_one_epoch:109 - epoch 65 102.78s Train loss is [0.7625] 
+2025-12-23 17:46:29.648 | INFO     | trainer:_train_one_epoch:117 - validate 65 cost time 4.23s, result: {'hit@10': 0.09, 'ndcg@10': 0.0403, 'hit@20': 0.1178, 'ndcg@20': 0.0462, 'hit@50': 0.167, 'ndcg@50': 0.0546, 'hit@80': 0.192, 'ndcg@80': 0.0584} 
+2025-12-23 17:46:32.028 | INFO     | trainer:_train_one_epoch:126 - test 65 cost time 2.38s, result: {'hit@10': 0.0626, 'ndcg@10': 0.0275, 'hit@20': 0.083, 'ndcg@20': 0.0317, 'hit@50': 0.1171, 'ndcg@50': 0.0376, 'hit@80': 0.1419, 'ndcg@80': 0.0412} 
+2025-12-23 17:47:55.611 | INFO     | trainer:_train_one_epoch:109 - epoch 66 83.58s Train loss is [0.7605] 
+2025-12-23 17:47:59.176 | INFO     | trainer:_train_one_epoch:117 - validate 66 cost time 3.56s, result: {'hit@10': 0.0905, 'ndcg@10': 0.0406, 'hit@20': 0.1193, 'ndcg@20': 0.0467, 'hit@50': 0.166, 'ndcg@50': 0.0548, 'hit@80': 0.1931, 'ndcg@80': 0.0588} 
+2025-12-23 17:48:00.997 | INFO     | trainer:_train_one_epoch:126 - test 66 cost time 1.82s, result: {'hit@10': 0.0612, 'ndcg@10': 0.0272, 'hit@20': 0.0824, 'ndcg@20': 0.0316, 'hit@50': 0.1175, 'ndcg@50': 0.0376, 'hit@80': 0.1406, 'ndcg@80': 0.041} 
+2025-12-23 17:49:16.741 | INFO     | trainer:_train_one_epoch:109 - epoch 67 75.74s Train loss is [0.7590] 
+2025-12-23 17:49:20.121 | INFO     | trainer:_train_one_epoch:117 - validate 67 cost time 3.38s, result: {'hit@10': 0.091, 'ndcg@10': 0.0411, 'hit@20': 0.1178, 'ndcg@20': 0.0468, 'hit@50': 0.1666, 'ndcg@50': 0.0553, 'hit@80': 0.1937, 'ndcg@80': 0.0593} 
+2025-12-23 17:49:21.947 | INFO     | trainer:_train_one_epoch:126 - test 67 cost time 1.82s, result: {'hit@10': 0.0603, 'ndcg@10': 0.0269, 'hit@20': 0.0811, 'ndcg@20': 0.0313, 'hit@50': 0.1178, 'ndcg@50': 0.0376, 'hit@80': 0.1393, 'ndcg@80': 0.0407} 
+2025-12-23 17:50:38.330 | INFO     | trainer:_train_one_epoch:109 - epoch 68 76.38s Train loss is [0.7587] 
+2025-12-23 17:50:41.709 | INFO     | trainer:_train_one_epoch:117 - validate 68 cost time 3.38s, result: {'hit@10': 0.0913, 'ndcg@10': 0.0411, 'hit@20': 0.1184, 'ndcg@20': 0.0469, 'hit@50': 0.1652, 'ndcg@50': 0.0552, 'hit@80': 0.1925, 'ndcg@80': 0.0591} 
+2025-12-23 17:50:43.539 | INFO     | trainer:_train_one_epoch:126 - test 68 cost time 1.83s, result: {'hit@10': 0.0591, 'ndcg@10': 0.0265, 'hit@20': 0.0802, 'ndcg@20': 0.031, 'hit@50': 0.1153, 'ndcg@50': 0.037, 'hit@80': 0.1387, 'ndcg@80': 0.0403} 
+2025-12-23 17:52:01.286 | INFO     | trainer:_train_one_epoch:109 - epoch 69 77.75s Train loss is [0.7568] 
+2025-12-23 17:52:04.785 | INFO     | trainer:_train_one_epoch:117 - validate 69 cost time 3.50s, result: {'hit@10': 0.0917, 'ndcg@10': 0.0409, 'hit@20': 0.1183, 'ndcg@20': 0.0466, 'hit@50': 0.1655, 'ndcg@50': 0.0547, 'hit@80': 0.1922, 'ndcg@80': 0.0588} 
+2025-12-23 17:52:06.594 | INFO     | trainer:_train_one_epoch:126 - test 69 cost time 1.81s, result: {'hit@10': 0.0584, 'ndcg@10': 0.0263, 'hit@20': 0.0793, 'ndcg@20': 0.0306, 'hit@50': 0.1161, 'ndcg@50': 0.0371, 'hit@80': 0.1386, 'ndcg@80': 0.0402} 
+2025-12-23 17:53:25.366 | INFO     | trainer:_train_one_epoch:109 - epoch 70 78.77s Train loss is [0.7575] 
+2025-12-23 17:53:28.927 | INFO     | trainer:_train_one_epoch:117 - validate 70 cost time 3.56s, result: {'hit@10': 0.0905, 'ndcg@10': 0.0406, 'hit@20': 0.1172, 'ndcg@20': 0.0462, 'hit@50': 0.1661, 'ndcg@50': 0.0546, 'hit@80': 0.1941, 'ndcg@80': 0.0588} 
+2025-12-23 17:53:30.731 | INFO     | trainer:_train_one_epoch:126 - test 70 cost time 1.80s, result: {'hit@10': 0.0586, 'ndcg@10': 0.0263, 'hit@20': 0.0792, 'ndcg@20': 0.0307, 'hit@50': 0.1178, 'ndcg@50': 0.0373, 'hit@80': 0.139, 'ndcg@80': 0.0403} 
+2025-12-23 17:54:53.086 | INFO     | trainer:_train_one_epoch:109 - epoch 71 82.35s Train loss is [0.7580] 
+2025-12-23 17:54:56.613 | INFO     | trainer:_train_one_epoch:117 - validate 71 cost time 3.53s, result: {'hit@10': 0.0906, 'ndcg@10': 0.0404, 'hit@20': 0.1181, 'ndcg@20': 0.0462, 'hit@50': 0.1651, 'ndcg@50': 0.0543, 'hit@80': 0.1936, 'ndcg@80': 0.0586} 
+2025-12-23 17:54:58.391 | INFO     | trainer:_train_one_epoch:126 - test 71 cost time 1.78s, result: {'hit@10': 0.059, 'ndcg@10': 0.0264, 'hit@20': 0.0802, 'ndcg@20': 0.0308, 'hit@50': 0.117, 'ndcg@50': 0.0373, 'hit@80': 0.1388, 'ndcg@80': 0.0403} 
+2025-12-23 17:56:21.970 | INFO     | trainer:_train_one_epoch:109 - epoch 72 83.58s Train loss is [0.7611] 
+2025-12-23 17:56:25.739 | INFO     | trainer:_train_one_epoch:117 - validate 72 cost time 3.77s, result: {'hit@10': 0.0918, 'ndcg@10': 0.0407, 'hit@20': 0.1172, 'ndcg@20': 0.046, 'hit@50': 0.1664, 'ndcg@50': 0.0545, 'hit@80': 0.195, 'ndcg@80': 0.0587} 
+2025-12-23 17:56:27.554 | INFO     | trainer:_train_one_epoch:126 - test 72 cost time 1.82s, result: {'hit@10': 0.0602, 'ndcg@10': 0.0267, 'hit@20': 0.0813, 'ndcg@20': 0.031, 'hit@50': 0.1164, 'ndcg@50': 0.0373, 'hit@80': 0.1379, 'ndcg@80': 0.0402} 
+2025-12-23 17:58:05.637 | INFO     | trainer:_train_one_epoch:109 - epoch 73 98.08s Train loss is [0.7519] 
+2025-12-23 17:58:10.082 | INFO     | trainer:_train_one_epoch:117 - validate 73 cost time 4.45s, result: {'hit@10': 0.0914, 'ndcg@10': 0.041, 'hit@20': 0.1192, 'ndcg@20': 0.0468, 'hit@50': 0.1657, 'ndcg@50': 0.0548, 'hit@80': 0.1933, 'ndcg@80': 0.059} 
+2025-12-23 17:58:12.313 | INFO     | trainer:_train_one_epoch:126 - test 73 cost time 2.23s, result: {'hit@10': 0.0606, 'ndcg@10': 0.0266, 'hit@20': 0.0803, 'ndcg@20': 0.0307, 'hit@50': 0.1161, 'ndcg@50': 0.0371, 'hit@80': 0.1381, 'ndcg@80': 0.0402} 
+2025-12-23 17:59:47.614 | INFO     | trainer:_train_one_epoch:109 - epoch 74 95.30s Train loss is [0.7538] 
+2025-12-23 17:59:51.270 | INFO     | trainer:_train_one_epoch:117 - validate 74 cost time 3.66s, result: {'hit@10': 0.0911, 'ndcg@10': 0.0409, 'hit@20': 0.1197, 'ndcg@20': 0.0468, 'hit@50': 0.1661, 'ndcg@50': 0.0548, 'hit@80': 0.1938, 'ndcg@80': 0.0591} 
+2025-12-23 17:59:53.290 | INFO     | trainer:_train_one_epoch:126 - test 74 cost time 2.02s, result: {'hit@10': 0.0606, 'ndcg@10': 0.0265, 'hit@20': 0.0807, 'ndcg@20': 0.0308, 'hit@50': 0.1164, 'ndcg@50': 0.037, 'hit@80': 0.1373, 'ndcg@80': 0.0401} 
+2025-12-23 18:01:15.038 | INFO     | trainer:_train_one_epoch:109 - epoch 75 81.75s Train loss is [0.7581] 
+2025-12-23 18:01:18.747 | INFO     | trainer:_train_one_epoch:117 - validate 75 cost time 3.71s, result: {'hit@10': 0.0917, 'ndcg@10': 0.0412, 'hit@20': 0.1195, 'ndcg@20': 0.0469, 'hit@50': 0.1656, 'ndcg@50': 0.055, 'hit@80': 0.1934, 'ndcg@80': 0.0594} 
+2025-12-23 18:01:20.578 | INFO     | trainer:_train_one_epoch:126 - test 75 cost time 1.83s, result: {'hit@10': 0.0594, 'ndcg@10': 0.0264, 'hit@20': 0.0804, 'ndcg@20': 0.0307, 'hit@50': 0.1169, 'ndcg@50': 0.0371, 'hit@80': 0.1366, 'ndcg@80': 0.04} 
+2025-12-23 18:02:44.851 | INFO     | trainer:_train_one_epoch:109 - epoch 76 84.27s Train loss is [0.7545] 
+2025-12-23 18:02:48.558 | INFO     | trainer:_train_one_epoch:117 - validate 76 cost time 3.71s, result: {'hit@10': 0.0934, 'ndcg@10': 0.0419, 'hit@20': 0.121, 'ndcg@20': 0.0477, 'hit@50': 0.1663, 'ndcg@50': 0.0557, 'hit@80': 0.1927, 'ndcg@80': 0.0597} 
+2025-12-23 18:02:50.371 | INFO     | trainer:_train_one_epoch:126 - test 76 cost time 1.81s, result: {'hit@10': 0.0597, 'ndcg@10': 0.0264, 'hit@20': 0.0815, 'ndcg@20': 0.0309, 'hit@50': 0.1161, 'ndcg@50': 0.0369, 'hit@80': 0.1357, 'ndcg@80': 0.0398} 
+2025-12-23 18:02:50.409 | INFO     | trainer:train_model:80 - training end, best iteration 55, results: {'hit@10': 0.0914, 'ndcg@10': 0.0395, 'hit@20': 0.1217, 'ndcg@20': 0.0459, 'hit@50': 0.1645, 'ndcg@50': 0.0533, 'hit@80': 0.1914, 'ndcg@80': 0.0573}
+2025-12-23 18:02:50.410 | INFO     | trainer:train_model:83 - final test result is:  {'hit@10': 0.0595, 'ndcg@10': 0.0265, 'hit@20': 0.0812, 'ndcg@20': 0.0308, 'hit@50': 0.121, 'ndcg@50': 0.0374, 'hit@80': 0.1422, 'ndcg@80': 0.0405}
+2025-12-23 18:02:50.416 | INFO     | __main__:<module>:113 - train end total cost time: 7157.023740053177

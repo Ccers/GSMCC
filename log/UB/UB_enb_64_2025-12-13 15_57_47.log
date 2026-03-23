@@ -1,0 +1,52 @@
+2025-12-13 15:57:50.367 | INFO     | __main__:<module>:107 - Namespace(TIME='2025-12-13 15_57_47', batch_size=1024, behaviors=['click', 'collect', 'cart', 'buy'], check_point='', data_name='UB', data_path='./data/UB', decay=0, device='cpu', embedding_size=64, epochs=200, if_load_model=False, layers=[1, 1, 1, 1], lr=0.01, message_dropout=0.25, metrics=['hit', 'ndcg'], min_epoch=5, model_name='UB', model_path='./check_point', node_dropout=0.75, reg_weight=0.001, test_batch_size=3072, test_writer=<torch.utils.tensorboard.writer.SummaryWriter object at 0x7e533e731460>, topk=[10, 20, 50, 80], train_writer=<torch.utils.tensorboard.writer.SummaryWriter object at 0x7e533e725df0>)
+2025-12-13 15:57:50.367 | INFO     | __main__:<module>:108 - CRGCN(
+  (message_dropout): Dropout(p=0.25, inplace=False)
+  (user_embedding): Embedding(20444, 64, padding_idx=0)
+  (item_embedding): Embedding(30949, 64, padding_idx=0)
+  (Graph_encoder): ModuleDict(
+    (click): GraphEncoder(
+      (gnn_layers): ModuleList(
+        (0): GCNConv(64, 64)
+      )
+      (dropout): Dropout(p=0.75, inplace=False)
+    )
+    (collect): GraphEncoder(
+      (gnn_layers): ModuleList(
+        (0): GCNConv(64, 64)
+      )
+      (dropout): Dropout(p=0.75, inplace=False)
+    )
+    (cart): GraphEncoder(
+      (gnn_layers): ModuleList(
+        (0): GCNConv(64, 64)
+      )
+      (dropout): Dropout(p=0.75, inplace=False)
+    )
+    (buy): GraphEncoder(
+      (gnn_layers): ModuleList(
+        (0): GCNConv(64, 64)
+      )
+      (dropout): Dropout(p=0.75, inplace=False)
+    )
+  )
+  (bpr_loss): BPRLoss()
+  (emb_loss): EmbLoss()
+)
+2025-12-13 15:59:05.260 | INFO     | trainer:_train_one_epoch:109 - epoch 1 74.89s Train loss is [2.2539] 
+2025-12-13 15:59:08.836 | INFO     | trainer:_train_one_epoch:117 - validate 1 cost time 3.57s, result: {'hit@10': 0.0138, 'ndcg@10': 0.0049, 'hit@20': 0.0255, 'ndcg@20': 0.007, 'hit@50': 0.0515, 'ndcg@50': 0.011, 'hit@80': 0.0651, 'ndcg@80': 0.0126} 
+2025-12-13 15:59:10.701 | INFO     | trainer:_train_one_epoch:126 - test 1 cost time 1.86s, result: {'hit@10': 0.0164, 'ndcg@10': 0.0063, 'hit@20': 0.0237, 'ndcg@20': 0.0076, 'hit@50': 0.037, 'ndcg@50': 0.0094, 'hit@80': 0.0479, 'ndcg@80': 0.0106} 
+2025-12-13 16:00:23.671 | INFO     | trainer:_train_one_epoch:109 - epoch 2 72.92s Train loss is [2.0327] 
+2025-12-13 16:00:27.065 | INFO     | trainer:_train_one_epoch:117 - validate 2 cost time 3.39s, result: {'hit@10': 0.0104, 'ndcg@10': 0.0035, 'hit@20': 0.02, 'ndcg@20': 0.0051, 'hit@50': 0.0403, 'ndcg@50': 0.008, 'hit@80': 0.0658, 'ndcg@80': 0.0111} 
+2025-12-13 16:00:29.045 | INFO     | trainer:_train_one_epoch:126 - test 2 cost time 1.98s, result: {'hit@10': 0.0118, 'ndcg@10': 0.0034, 'hit@20': 0.023, 'ndcg@20': 0.0054, 'hit@50': 0.0467, 'ndcg@50': 0.0087, 'hit@80': 0.0643, 'ndcg@80': 0.0109} 
+2025-12-13 16:01:43.770 | INFO     | trainer:_train_one_epoch:109 - epoch 3 74.72s Train loss is [1.8407] 
+2025-12-13 16:01:46.991 | INFO     | trainer:_train_one_epoch:117 - validate 3 cost time 3.22s, result: {'hit@10': 0.0153, 'ndcg@10': 0.0049, 'hit@20': 0.0269, 'ndcg@20': 0.007, 'hit@50': 0.0509, 'ndcg@50': 0.0103, 'hit@80': 0.072, 'ndcg@80': 0.0129} 
+2025-12-13 16:01:48.846 | INFO     | trainer:_train_one_epoch:126 - test 3 cost time 1.85s, result: {'hit@10': 0.0159, 'ndcg@10': 0.0049, 'hit@20': 0.028, 'ndcg@20': 0.0071, 'hit@50': 0.052, 'ndcg@50': 0.0106, 'hit@80': 0.0692, 'ndcg@80': 0.0129} 
+2025-12-13 16:03:03.149 | INFO     | trainer:_train_one_epoch:109 - epoch 4 74.27s Train loss is [1.6622] 
+2025-12-13 16:03:06.237 | INFO     | trainer:_train_one_epoch:117 - validate 4 cost time 3.09s, result: {'hit@10': 0.0235, 'ndcg@10': 0.008, 'hit@20': 0.036, 'ndcg@20': 0.0104, 'hit@50': 0.0681, 'ndcg@50': 0.0151, 'hit@80': 0.0904, 'ndcg@80': 0.0179} 
+2025-12-13 16:03:08.064 | INFO     | trainer:_train_one_epoch:126 - test 4 cost time 1.83s, result: {'hit@10': 0.0228, 'ndcg@10': 0.0082, 'hit@20': 0.0344, 'ndcg@20': 0.0102, 'hit@50': 0.0529, 'ndcg@50': 0.0132, 'hit@80': 0.0708, 'ndcg@80': 0.0155} 
+2025-12-13 16:04:23.165 | INFO     | trainer:_train_one_epoch:109 - epoch 5 75.06s Train loss is [1.5017] 
+2025-12-13 16:04:26.533 | INFO     | trainer:_train_one_epoch:117 - validate 5 cost time 3.37s, result: {'hit@10': 0.0326, 'ndcg@10': 0.0125, 'hit@20': 0.0494, 'ndcg@20': 0.0158, 'hit@50': 0.0854, 'ndcg@50': 0.0214, 'hit@80': 0.1058, 'ndcg@80': 0.0242} 
+2025-12-13 16:04:28.379 | INFO     | trainer:_train_one_epoch:126 - test 5 cost time 1.85s, result: {'hit@10': 0.0305, 'ndcg@10': 0.013, 'hit@20': 0.0407, 'ndcg@20': 0.0151, 'hit@50': 0.067, 'ndcg@50': 0.0191, 'hit@80': 0.0857, 'ndcg@80': 0.0216} 
+2025-12-13 16:05:39.796 | INFO     | trainer:_train_one_epoch:109 - epoch 6 71.40s Train loss is [1.3677] 
+2025-12-13 16:05:43.242 | INFO     | trainer:_train_one_epoch:117 - validate 6 cost time 3.45s, result: {'hit@10': 0.0427, 'ndcg@10': 0.0175, 'hit@20': 0.0601, 'ndcg@20': 0.021, 'hit@50': 0.0997, 'ndcg@50': 0.0271, 'hit@80': 0.1231, 'ndcg@80': 0.0304} 
+2025-12-13 16:05:45.117 | INFO     | trainer:_train_one_epoch:126 - test 6 cost time 1.87s, result: {'hit@10': 0.0366, 'ndcg@10': 0.0158, 'hit@20': 0.05, 'ndcg@20': 0.0186, 'hit@50': 0.0753, 'ndcg@50': 0.0228, 'hit@80': 0.0965, 'ndcg@80': 0.0256} 

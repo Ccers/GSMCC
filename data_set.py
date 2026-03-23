@@ -77,7 +77,7 @@ class DataSet(object):
 
         self.validation_gt_length = np.array([len(x) for _, x in self.validation_interacts.items()])
         self.test_gt_length = np.array([len(x) for _, x in self.test_interacts.items()])
-
+        #用来计算每个用户真正交互的物品用来计算召回率
     def __get_count(self):
         with open(os.path.join(self.path, 'count.txt'), encoding='utf-8') as f:
             count = json.load(f)
@@ -93,7 +93,7 @@ class DataSet(object):
         for behavior in self.behaviors:
             with open(os.path.join(self.path, behavior + '_dict.txt'), encoding='utf-8') as f:
                 b_dict = json.load(f)
-                self.train_behavior_dict[behavior] = b_dict
+                self.train_behavior_dict[behavior] = b_dict#把每个字典按对应放好
         with open(os.path.join(self.path, 'all_dict.txt'), encoding='utf-8') as f:
             b_dict = json.load(f)
             self.train_behavior_dict['all'] = b_dict
@@ -127,7 +127,7 @@ class DataSet(object):
         all_row = []
         all_col = []
         for behavior in self.behaviors:
-            with open(os.path.join(self.path, behavior + '.txt'), encoding='utf-8') as f:
+            with open(os.path.join(self.path, behavior + '.txt'), encoding='utf-8') as f:#打开的是原文件
                 data = f.readlines()
                 row = []
                 col = []
@@ -137,24 +137,25 @@ class DataSet(object):
                     col.append(int(line[1]))
                 indices = np.vstack((row, col))
                 indices = torch.LongTensor(indices)
+                #构建稀疏矩阵（Sparse Matrix）的“坐标索引”
 
-                values = torch.ones(len(row), dtype=torch.float32)
+                values = torch.ones(len(row), dtype=torch.float32)#购买权重设为1
                 self.user_behaviour_degree.append(torch.sparse.FloatTensor(indices,
                                                                            values,
                                                                            [self.user_count + 1, self.item_count + 1])
-                                                  .to_dense().sum(dim=1).view(-1, 1))
-                col = [x + self.user_count + 1 for x in col]
-                row, col = [row, col], [col, row]
-                row = torch.LongTensor(row).view(-1)
+                                                  .to_dense().sum(dim=1).view(-1, 1))#计算用户度，即每个用户的交互次数
+                col = [x + self.user_count + 1 for x in col]#商品的 ID 整体往后挪
+                row, col = [row, col], [col, row]#构建双向
+                row = torch.LongTensor(row).view(-1)#压扁成一维
                 all_row.append(row)
-                col = torch.LongTensor(col).view(-1)
+                col = torch.LongTensor(col).view(-1)#压扁成一维
                 all_col.append(col)
-                edge_index = torch.stack([row, col])
-                self.edge_index[behavior] = edge_index
+                edge_index = torch.stack([row, col])#堆叠成 [2, E]，变张量
+                self.edge_index[behavior] = edge_index#将双向边存起来
         self.user_behaviour_degree = torch.cat(self.user_behaviour_degree, dim=1)
         all_row = torch.cat(all_row, dim=-1)
         all_col = torch.cat(all_col, dim=-1)
-        self.all_edge_index = torch.stack([all_row, all_col])
+        self.all_edge_index = torch.stack([all_row, all_col])#所有的存起来
 
     def behavior_dataset(self):
         return BehaviorDate(self.user_count, self.item_count, self.train_behavior_dict, self.behaviors)
