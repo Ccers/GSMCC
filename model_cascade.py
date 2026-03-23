@@ -268,10 +268,19 @@ class CRGCN(nn.Module):
             #user_S, item_S = torch.split(S, [self.n_users + 1, self.n_items + 1])
             user_P, item_P = torch.split(P, [self.n_users + 1, self.n_items + 1])
 
-            # 拼接并融合回 d 维
+            if self.use_gate:
+                gate_u = torch.sigmoid(self.user_fuse(torch.cat([user_Z, user_P], dim=1)))
+                user_emb = user_Z + gate_u * user_P
+
+                gate_i = torch.sigmoid(self.item_fuse(torch.cat([item_Z, item_P], dim=1)))
+                item_emb = item_Z + gate_i * item_P
+            else:
+                user_emb = user_Z + user_P
+                item_emb = item_Z + item_P                                        # [n_items+1, d]
+            """
             user_emb = self.user_fuse(torch.cat([user_Z, user_P], dim=1))
             item_emb = self.item_fuse(torch.cat([item_Z, item_P], dim=1))
-            """
+            
             user_emb = self.user_fuse(torch.cat([user_Z, user_S], dim=1))
             item_emb = self.item_fuse(torch.cat([item_Z, item_S], dim=1))
             """
@@ -437,12 +446,21 @@ class CRGCN(nn.Module):
         user_Z, item_Z = torch.split(Z, [self.n_users + 1, self.n_items + 1])
         #user_S, item_S = torch.split(S, [self.n_users + 1, self.n_items + 1])
         user_P, item_P = torch.split(P, [self.n_users + 1, self.n_items + 1])
+        if self.use_gate:
+            gate_u = torch.sigmoid(self.user_fuse(torch.cat([user_Z, user_P], dim=1)))
+            user_emb = user_Z + gate_u * user_P
+
+            gate_i = torch.sigmoid(self.item_fuse(torch.cat([item_Z, item_P], dim=1)))
+            item_emb = item_Z + gate_i * item_P
+        else:
+            user_emb = user_Z + user_P
+            item_emb = item_Z + item_P
         """
         user_emb = self.user_fuse(torch.cat([user_Z, user_S], dim=1))
         item_emb = self.item_fuse(torch.cat([item_Z, item_S], dim=1))
-        """
+       
         user_emb = self.user_fuse(torch.cat([user_Z, user_P], dim=1))
-        item_emb = self.item_fuse(torch.cat([item_Z, item_P], dim=1))
+        item_emb = self.item_fuse(torch.cat([item_Z, item_P], dim=1)) """
         u = user_emb[users.long()]
         scores = torch.matmul(u, item_emb.transpose(0, 1))
         return scores
